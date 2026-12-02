@@ -15,6 +15,10 @@ Nomor WhatsApp diisi di admin, tab Pengaturan. Selama kosong, tombol WhatsApp ti
 
 Cek kode dengan `npm run typecheck` dan `npm test`.
 
+## Online
+
+Jalan di Vercel dengan Postgres dari Neon, keduanya di Singapura. Variabel yang diisi di Vercel: `DATABASE_URL`, `PAYMENT_MODE=simulasi`, dan `APP_URL`. Buat tabelnya sekali dari laptop dengan `npm run db:setup`, memakai `DATABASE_URL` yang sama.
+
 ## Isi folder
 
 - `db/schema.sql`: tabel database
