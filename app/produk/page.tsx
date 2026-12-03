@@ -29,11 +29,11 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
   )
   return (
     <div className="wrap page">
-      <div className="row-head catalog-head" data-dodge>
+      <div className="row-head catalog-head">
         <h1>Koleksi</h1>
         <p role="status">{total ? `${total} model` : 'Tidak ada yang cocok.'} {Object.keys(raw).length > 0 && <Link href="/produk">Hapus filter</Link>}</p>
       </div>
-      <form className="filters" data-dodge key={JSON.stringify(raw)}>
+      <form className="filters" key={JSON.stringify(raw)}>
         <label className="grow">Cari<input type="search" name="q" defaultValue={f.q} placeholder="Nama produk" /></label>
         {select('category', 'Jenis')}
         {select('color', 'Warna')}
@@ -47,11 +47,11 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
         </label>
         <button className="btn primary">Terapkan</button>
       </form>
-      <ul className="sheet">{products.map((p: any) => <li key={p.slug}><ProductCard p={p} /></li>)}</ul>
+      {products.length > 0 && <div className="wall"><ul className="sheet">{products.map((p: any) => <li key={p.slug}><ProductCard p={p} /></li>)}</ul></div>}
       {pages > 1 && (
         <nav className="pager" aria-label="Halaman">
           {f.page > 1 && <Link className="btn" href={pageHref(f.page - 1)}>Sebelumnya</Link>}
-          <span data-dodge>Halaman {f.page} dari {pages}</span>
+          <span>Halaman {f.page} dari {pages}</span>
           {f.page < pages && <Link className="btn" href={pageHref(f.page + 1)}>Berikutnya</Link>}
         </nav>
       )}

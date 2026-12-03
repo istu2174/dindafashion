@@ -30,14 +30,14 @@ export const formData = (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault()
   return Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
 }
-export const Note = ({ text }: { text: string }) => <p role="status" className="msg" data-dodge>{text}</p>
+export const Note = ({ text }: { text: string }) => <p role="status" className="msg">{text}</p>
 
 function Orders() {
   const [status, setStatus] = useState('')
   const { data, msg, save } = useData<any[]>(`admin/orders${status && `?status=${status}`}`)
   return (
     <>
-      <div className="inline panel" data-dodge>
+      <div className="inline panel">
         <label>Status
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="">Semua</option>
@@ -46,8 +46,8 @@ function Orders() {
         </label>
       </div>
       <Note text={msg} />
-      {data?.length === 0 && <p className="loose" data-dodge>Belum ada pesanan.</p>}
-      <div className="admin-list" data-dodge>
+      {data?.length === 0 && <p className="loose">Belum ada pesanan.</p>}
+      <div className="admin-list">
         {data?.map((o) => (
           <article key={o.id} className="panel admin-item">
             <header><strong>{o.code}</strong><span>{STATUS[o.status]}</span><span>{rupiah(o.total)}</span><span className="muted">{o.name}, {o.phone}, {o.city}</span><span className="muted">{tanggal(o.created_at)}</span></header>
@@ -75,8 +75,8 @@ function Returns() {
   return (
     <>
       <Note text={msg} />
-      {data?.length === 0 && <p className="loose" data-dodge>Belum ada pengajuan.</p>}
-      <div className="admin-list" data-dodge>
+      {data?.length === 0 && <p className="loose">Belum ada pengajuan.</p>}
+      <div className="admin-list">
         {data?.map((r) => (
           <article key={r.id} className="panel admin-item">
             <header><strong>{r.code}</strong><span>{r.kind === 'exchange' ? 'Tukar ukuran' : 'Retur'}</span><span>{RETURN_STATUS[r.status]}</span><span className="muted">{r.name}, {r.phone}</span></header>
@@ -94,7 +94,7 @@ function Returns() {
           </article>
         ))}
       </div>
-      <p className="loose" data-dodge>Stok tidak berubah otomatis. Sesuaikan di tab Produk setelah barang diperiksa.</p>
+      <p className="loose">Stok tidak berubah otomatis. Sesuaikan di tab Produk setelah barang diperiksa.</p>
     </>
   )
 }
@@ -105,7 +105,7 @@ function Vouchers() {
   const num = (s: string) => (s === '' ? null : Number(s))
   return (
     <>
-      <form key={edit?.code ?? 'new'} className="fields panel" data-dodge onSubmit={async (e) => {
+      <form key={edit?.code ?? 'new'} className="fields panel" onSubmit={async (e) => {
         const f = formData(e)
         // The date field is a day in WIB, valid until that day ends.
         const ok = await save('admin/vouchers', 'PUT', {
@@ -125,7 +125,7 @@ function Vouchers() {
         <div className="actions wide"><button className="btn primary">Simpan voucher</button>{edit && <button type="button" className="btn" onClick={() => setEdit(null)}>Batal</button>}</div>
       </form>
       <Note text={msg} />
-      <ul className="rows panel" data-dodge>
+      <ul className="rows panel">
         {data?.map((v) => (
           <li key={v.code}><div><strong>{v.code}</strong><span>{v.kind === 'percent' ? `${v.value}%` : rupiah(v.value)}</span><span>Terpakai {v.used} dari {v.quota}</span><span>{v.active ? 'Aktif' : 'Nonaktif'}</span><button className="text-btn" onClick={() => setEdit(v)}>Ubah<span className="sr"> {v.code}</span></button></div></li>
         ))}
@@ -139,7 +139,7 @@ function Settings() {
   if (!data) return <Note text={msg || 'Memuat...'} />
   return (
     <>
-      <form className="fields panel" data-dodge onSubmit={(e) => {
+      <form className="fields panel" onSubmit={(e) => {
         const f = formData(e)
         save('admin/settings', 'PUT', { storeName: f.storeName, waNumber: f.waNumber, payMinutes: Number(f.payMinutes) })
       }}>
@@ -149,8 +149,8 @@ function Settings() {
         <button className="btn primary">Simpan</button>
       </form>
       <Note text={msg} />
-      <h2 className="sub" data-dodge>Ongkir per kg</h2>
-      <form className="inline panel" data-dodge onSubmit={(e) => {
+      <h2 className="sub">Ongkir per kg</h2>
+      <form className="inline panel" onSubmit={(e) => {
         const f = formData(e)
         save('admin/shipping', 'PUT', { province: f.province, perKg: Number(f.perKg), eta: f.eta })
       }}>
@@ -160,7 +160,7 @@ function Settings() {
         <label>Estimasi<input name="eta" required maxLength={30} placeholder="2-4 hari" /></label>
         <button className="btn primary">Simpan tarif</button>
       </form>
-      <ul className="rows panel" data-dodge>{data.shipping.map((s: any) => <li key={s.province}><div><strong>{s.province}</strong><span>{rupiah(s.per_kg)}</span><span className="muted">{s.eta}</span></div></li>)}</ul>
+      <ul className="rows panel">{data.shipping.map((s: any) => <li key={s.province}><div><strong>{s.province}</strong><span>{rupiah(s.per_kg)}</span><span className="muted">{s.eta}</span></div></li>)}</ul>
     </>
   )
 }
@@ -169,10 +169,10 @@ function Outbox() {
   const { data, msg } = useData<any[]>('admin/outbox')
   return (
     <>
-      <p className="loose" data-dodge>Email di sini hanya dicatat, tidak dikirim.</p>
+      <p className="loose">Email di sini hanya dicatat, tidak dikirim.</p>
       <Note text={msg} />
-      {data?.length === 0 && <p className="loose" data-dodge>Belum ada email.</p>}
-      <div className="admin-list" data-dodge>{data?.map((m) => <details key={m.id} className="panel"><summary>{m.subject} <span className="muted">untuk {m.to_email}, {tanggal(m.created_at)}</span></summary><pre>{m.body}</pre></details>)}</div>
+      {data?.length === 0 && <p className="loose">Belum ada email.</p>}
+      <div className="admin-list">{data?.map((m) => <details key={m.id} className="panel"><summary>{m.subject} <span className="muted">untuk {m.to_email}, {tanggal(m.created_at)}</span></summary><pre>{m.body}</pre></details>)}</div>
     </>
   )
 }
@@ -184,8 +184,8 @@ export function AdminApp() {
   const Tab = TABS[tab]
   return (
     <div className="wrap page">
-      <h1 data-dodge>Admin</h1>
-      <div className="admin-tabs" data-dodge role="group" aria-label="Bagian admin">
+      <h1>Admin</h1>
+      <div className="admin-tabs" role="group" aria-label="Bagian admin">
         {(Object.keys(TABS) as (keyof typeof TABS)[]).map((t) => <button key={t} aria-pressed={t === tab} onClick={() => setTab(t)}>{t}</button>)}
       </div>
       <Tab />

@@ -92,7 +92,7 @@ const mail = (q: Query, o: Row, subject: string, body: string) =>
   ])
 
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'
-const newCode = () => 'SL' + Array.from({ length: 8 }, () => ALPHABET[randomInt(ALPHABET.length)]).join('')
+const newCode = () => 'DF' + Array.from({ length: 8 }, () => ALPHABET[randomInt(ALPHABET.length)]).join('')
 
 export async function checkout(input: z.infer<typeof checkoutInput>, user: Pick<User, 'id' | 'email'>) {
   await expireOrders()

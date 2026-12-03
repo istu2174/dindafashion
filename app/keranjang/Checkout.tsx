@@ -69,9 +69,9 @@ export function Checkout({ provinces, user, max, payMinutes }: { provinces: stri
   if (!cart.length)
     return (
       <div className="wrap page empty">
-        <h1 data-dodge>{busy ? 'Membuka pesanan...' : 'Keranjang kosong'}</h1>
+        <h1>{busy ? 'Membuka pesanan...' : 'Keranjang kosong'}</h1>
         {!busy && <>
-          <p className="lead" data-dodge>Pilih warna dan ukuran dari koleksi, nanti muncul di sini.</p>
+          <p className="lead">Pilih warna dan ukuran dari koleksi, nanti muncul di sini.</p>
           <Link href="/produk" className="btn primary">Lihat koleksi</Link>
         </>}
       </div>
@@ -80,10 +80,10 @@ export function Checkout({ provinces, user, max, payMinutes }: { provinces: stri
   const fieldError = (name: string) => (error?.field === name ? error.message : '')
   return (
     <div className="wrap page">
-      <h1 data-dodge>Keranjang</h1>
+      <h1>Keranjang</h1>
       <form className="checkout" onSubmit={submit}>
         <div>
-          <ul className="lines panel" data-dodge>
+          <ul className="lines panel">
             {cart.map((i) => (
               <li key={i.variantId}>
                 <Link href={`/produk/${i.slug}`}><ProductArt imageId={i.imageId} name={i.name} category={i.category} color={i.color} sizes="90px" /></Link>
@@ -104,7 +104,7 @@ export function Checkout({ provinces, user, max, payMinutes }: { provinces: stri
             ))}
           </ul>
 
-          {user ? <div className="panel" data-dodge>
+          {user ? <div className="panel">
             <h2>Kirim ke mana?</h2>
             <div className="fields">
               {FIELDS.map(([name, label, attrs]) => (
@@ -124,7 +124,7 @@ export function Checkout({ provinces, user, max, payMinutes }: { provinces: stri
               <label className="wide">Catatan (opsional)<input id="f-note" name="note" maxLength={300} /></label>
             </div>
             <p className="muted after">Pesanan ini masuk ke akun {user.email}.</p>
-          </div> : <div className="panel" data-dodge>
+          </div> : <div className="panel">
             <h2>Masuk dulu untuk memesan</h2>
             <p>Pesanan dan resinya langsung tercatat di akunmu. Isi keranjang tetap tersimpan.</p>
             <div className="actions after">
@@ -134,7 +134,7 @@ export function Checkout({ provinces, user, max, payMinutes }: { provinces: stri
           </div>}
         </div>
 
-        <aside className="summary" data-dodge aria-label="Ringkasan">
+        <aside className="summary" aria-label="Ringkasan">
           <div className="voucher">
             <label htmlFor="voucher">Voucher</label>
             <input id="voucher" value={draft} maxLength={30} autoCapitalize="characters" onChange={(e) => setDraft(e.target.value)}

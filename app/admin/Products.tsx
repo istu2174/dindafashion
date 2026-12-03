@@ -20,7 +20,7 @@ function Editor({ p, save, close }: { p: any; save: Save; close: () => void }) {
   const [added, setAdded] = useState<NewVariant[]>(p ? [] : [{ key: 0, color: '', size: '', stock: '0' }])
   const edit = (key: number, change: Partial<NewVariant>) => setAdded(added.map((v) => (v.key === key ? { ...v, ...change } : v)))
   return (
-    <form className="fields panel" data-dodge onSubmit={async (e) => {
+    <form className="fields panel" onSubmit={async (e) => {
       const f = formData(e)
       const ok = await save(p ? `admin/products/${p.id}` : 'admin/products', p ? 'PUT' : 'POST', {
         name: f.name, slug: f.slug || slugify(f.name), category: f.category, description: f.description,
@@ -70,7 +70,7 @@ export function Products() {
     <>
       {open === 'new' ? <Editor p={null} save={save} close={() => setOpen(null)} /> : <button className="btn primary" onClick={() => setOpen('new')}>Tambah produk</button>}
       <Note text={msg} />
-      <div className="admin-list" data-dodge>
+      <div className="admin-list">
         {data?.map((p) => open === p.id ? <Editor key={p.id} p={p} save={save} close={() => setOpen(null)} /> : (
           <article key={p.id} className="panel admin-item">
             <header><strong>{p.name}</strong><span>{rupiah(p.price)}</span><span className="muted">{p.category}, {p.active ? 'tampil' : 'disembunyikan'}</span><button className="btn" onClick={() => setOpen(p.id)}>Ubah<span className="sr"> {p.name}</span></button></header>

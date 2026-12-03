@@ -43,8 +43,12 @@ if (n === 0) {
       },
       null,
     )
-  await query("insert into vouchers (code, kind, value, max_discount, min_subtotal, quota) values ('SELAYA10', 'percent', 10, 50000, 200000, 100) on conflict do nothing")
+  await query("insert into vouchers (code, kind, value, max_discount, min_subtotal, quota) values ('DINDA10', 'percent', 10, 50000, 200000, 100) on conflict do nothing")
 }
+
+// The shop was called Selaya before. A name or voucher that was already changed or used stays.
+await query("update settings set store_name = 'DINDA FASHION' where store_name = 'Selaya'")
+await query("update vouchers set code = 'DINDA10' where code = 'SELAYA10' and not exists (select 1 from orders where voucher_code = 'SELAYA10') and not exists (select 1 from vouchers where code = 'DINDA10')")
 
 const { ADMIN_EMAIL: email, ADMIN_PASSWORD: password } = process.env
 if (email && password) {

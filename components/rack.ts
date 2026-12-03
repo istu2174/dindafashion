@@ -192,7 +192,7 @@ export function startRack(host: HTMLElement, fail: () => void) {
   sun.shadow.radius = 2.2
   const rim = new THREE.DirectionalLight(0xffe4dc, 0.5)
   rim.position.set(900, 200, -500)
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.4 }))
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.26 }))
   wall.receiveShadow = true
   wall.material.onBeforeCompile = (s: any) => { // a wide blur, the piece hangs well off the wall
     const soft = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/shadow = \(\s*texture\( shadowMap[\s\S]*?\) \* 0\.2;/,

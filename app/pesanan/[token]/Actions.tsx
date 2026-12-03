@@ -41,7 +41,7 @@ export function Actions({ token, status, expiresAt, hasReturn, simulated }: { to
   return (
     <>
       {status === 'pending' && (
-        <section className="panel pay" data-dodge>
+        <section className="panel pay">
           <h2>Simulasi pembayaran</h2>
           {left !== null && <p>Sisa waktu <strong className="timer">{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</strong></p>}
           {simulated ? (
@@ -58,7 +58,7 @@ export function Actions({ token, status, expiresAt, hasReturn, simulated }: { to
       )}
       {status === 'shipped' && <button className="btn primary" disabled={busy} onClick={() => send('receive')}>Pesanan sudah diterima</button>}
       {['shipped', 'completed'].includes(status) && !hasReturn && (
-        <details className="panel" data-dodge>
+        <details className="panel">
           <summary>Ajukan tukar ukuran atau retur</summary>
           <form className="fields" onSubmit={(e) => { e.preventDefault(); send('return', Object.fromEntries(new FormData(e.currentTarget))) }}>
             <label>Jenis<select name="kind"><option value="exchange">Tukar ukuran</option><option value="refund">Retur dan uang kembali</option></select></label>
@@ -67,7 +67,7 @@ export function Actions({ token, status, expiresAt, hasReturn, simulated }: { to
           </form>
         </details>
       )}
-      <p role="status" className="msg" data-dodge>{msg}</p>
+      <p role="status" className="msg">{msg}</p>
     </>
   )
 }

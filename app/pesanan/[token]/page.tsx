@@ -24,7 +24,7 @@ export default async function Order({ params }: { params: Promise<{ token: strin
   const at = STEPS.indexOf(o.status)
   return (
     <div className="wrap page narrow">
-      <div className="order-head" data-dodge>
+      <div className="order-head">
       <p className="muted">Pesanan {o.code}, {tanggal(o.created_at)}</p>
       <h1>{STATUS[o.status]}</h1>
       {at >= 0 && (
@@ -33,11 +33,11 @@ export default async function Order({ params }: { params: Promise<{ token: strin
         </ol>
       )}
       </div>
-      {o.resi && <p className="panel" data-dodge>Kurir <strong>{o.courier}</strong>, resi <strong>{o.resi}</strong></p>}
+      {o.resi && <p className="panel">Kurir <strong>{o.courier}</strong>, resi <strong>{o.resi}</strong></p>}
       {own && <Actions token={token} status={o.status} expiresAt={new Date(o.expires_at).toISOString()} hasReturn={!!o.return} simulated={process.env.PAYMENT_MODE === 'simulasi'} />}
-      {o.return && <p className="panel" data-dodge>{o.return.kind === 'exchange' ? 'Tukar ukuran' : 'Retur'}: <strong>{RETURN_STATUS[o.return.status]}</strong>. Alasan: {o.return.reason}{o.return.adminNote && `. Catatan toko: ${o.return.adminNote}`}</p>}
+      {o.return && <p className="panel">{o.return.kind === 'exchange' ? 'Tukar ukuran' : 'Retur'}: <strong>{RETURN_STATUS[o.return.status]}</strong>. Alasan: {o.return.reason}{o.return.adminNote && `. Catatan toko: ${o.return.adminNote}`}</p>}
 
-      <section className="panel" data-dodge>
+      <section className="panel">
         <h2>Isi pesanan</h2>
         <ul className="rows">{o.items.map((i: any, n: number) => <li key={n}><div><strong>{i.name}</strong><span>{i.color}, {i.size}</span><span>{i.qty} x {rupiah(i.price)}</span></div></li>)}</ul>
         <dl className="sum">
@@ -47,7 +47,7 @@ export default async function Order({ params }: { params: Promise<{ token: strin
           <div className="total"><dt>Total</dt><dd>{rupiah(o.total)}</dd></div>
         </dl>
       </section>
-      <section className="panel" data-dodge>
+      <section className="panel">
         <h2>Alamat</h2>
         <p>{o.name}, {o.phone}<br />{o.address}<br />{o.city}, {o.province} {o.postal_code}</p>
         {o.note && <p className="muted">Catatan: {o.note}</p>}

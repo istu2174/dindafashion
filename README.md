@@ -1,4 +1,4 @@
-# Selaya
+# DINDA FASHION
 
 Toko online gamis dan pakaian wanita. Proyek portofolio dengan pembayaran simulasi, ongkir contoh, dan email yang hanya dicatat.
 
@@ -25,7 +25,8 @@ Jalan di Vercel dengan Postgres dari Neon, keduanya di Singapura. Variabel yang 
 - `lib/shop.ts`: harga, stok, checkout, dan status pesanan
 - `lib/auth.ts`: akun dan sesi
 - `app`: halaman toko, akun, dan admin
-- `components`: latar WebGL, rak baju 3D (`rack.ts`, three.js), gambar cadangan, kartu produk, menu
+- `components`: rak baju 3D (`rack.ts`, three.js), gambar cadangan, kartu produk, menu
 - `scripts/drape.ts`: membuat model baju di `public/models` dengan simulasi kain. Jalankan ulang setelah mengubah polanya: `node scripts/drape.ts`
+- `scripts/motif.ts`: membuat motif geometris latar dan lengkung relung (`public/motif-*.svg`, `public/arch.svg`) serta ikon tab
 - `app/api`: endpoint toko dan `app/api/admin` untuk admin
 - `docs/superpowers/specs`: desain dan alasannya

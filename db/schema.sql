@@ -1,6 +1,6 @@
 create table if not exists settings (
   id int primary key default 1 check (id = 1),
-  store_name text not null default 'Selaya',
+  store_name text not null default 'DINDA FASHION',
   wa_number text not null default '' check (wa_number ~ '^(62[0-9]{8,13})?$'),
   pay_minutes int not null default 60 check (pay_minutes between 5 and 1440)
 );

@@ -45,7 +45,7 @@ export function Buy({ p, max }: { p: any; max: number }) {
           </div>
         )}
       </div></div>
-      <div className="product-info panel" data-dodge>
+      <div className="product-info panel">
         <p className="tag">{p.category}</p>
         <h1>{p.name}</h1>
         <p className="price big">{rupiah(p.price)} {p.compare_price && <s><span className="sr">harga awal </span>{rupiah(p.compare_price)}</s>}</p>

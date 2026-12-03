@@ -9,7 +9,7 @@ export function AuthForm({ to, isNew }: { to: string; isNew: boolean }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   return (
-    <form className="panel auth" data-dodge onSubmit={async (e) => {
+    <form className="panel auth" onSubmit={async (e) => {
       e.preventDefault()
       setBusy(true)
       setError('')
